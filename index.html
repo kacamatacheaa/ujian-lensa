@@ -2,7 +2,7 @@
 <script>
 // TEMPEL alamat Web App dari Apps Script di antara tanda kutip (berakhiran /exec)
 const ALAMAT_SERVER = "";
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ujian lensa karyawan | Kacamata Cheaa Optical</title>
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ujian lensa tahap 1 | Kacamata Cheaa Optical</title>
 <meta name="theme-color" content="#c2f6ff"><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Ujian pengetahuan lensa untuk karyawan Kacamata Cheaa Optical.">
 <link rel="icon" href="/favicon.png">
@@ -16,47 +16,39 @@ h1{font-size:clamp(30px,7vw,46px)}h2{font-size:25px}p{margin:10px 0;max-width:66
 .band{padding:clamp(26px,5vw,52px) max(5vw,16px)}.in{max-width:760px;margin:auto}.top{background:var(--blue)}
 button{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--limeD);border-radius:14px;background:var(--lime);color:var(--ink);cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}button.alt{background:#fff;border-color:#8fc6d3}:focus-visible{outline:3px solid var(--act);outline-offset:2px}
-input[type=tel]{width:100%;font:inherit;padding:12px;margin-top:6px;border:1.5px solid var(--mut);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=tel],textarea{display:block;width:100%;font:inherit;padding:12px;margin-top:6px;border:1.5px solid var(--mut);border-radius:12px;background:#fff;color:var(--ink)}
 .err{color:var(--bad);font-weight:600}.err:empty{display:none}.mut{color:var(--mut)}
 .logo{display:block;width:min(240px,62vw);height:auto;margin:0 auto 18px}
 .list{list-style:none;padding:6px 18px;margin:20px 0;background:#fff;border-radius:20px}.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}.list span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{position:sticky;top:0;z-index:2;background:var(--pink);border-bottom:2px solid var(--pinkD);padding:10px max(5vw,16px)}.bar div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.bar b{font-size:22px;font-variant-numeric:tabular-nums}.bar b.low{background:var(--bad);color:#fff;border-radius:6px;padding:0 8px}
-fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:22px 0;scroll-margin-top:64px}legend{float:left;width:100%;padding:0;font-weight:600;font-size:17px;margin-bottom:12px}
-.op{clear:both;display:grid;gap:8px}.op label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}.op label:has(:checked){background:var(--blue);border-color:var(--act)}.op input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--act)}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.skor{font:700 72px/1 "Inter Tight",Inter,sans-serif;margin:14px 0 4px}
-.bh{border-bottom:1px solid var(--line);padding:18px 0}.bh p{margin:6px 0}
-</style></head><body>
-<section id="awal"><div class="band top"><div class="in"><img class="logo" src="/logo.png" width="780" height="492" alt="Kacamata Cheaa Optical"><h1>Ujian lensa karyawan</h1><p>Masuk dengan nomor WA yang sudah didaftarkan.</p></div></div>
+.kasus{background:var(--blue);border-radius:20px;padding:18px;margin:14px 0 22px}.kasus p{margin:8px 0 0}.uk{font:700 26px/1.2 "Inter Tight",Inter,sans-serif}.f{margin:0 0 16px}textarea{resize:vertical;min-height:52px}.habis{background:var(--pink);border-radius:12px;padding:10px 14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.aturan{padding-left:20px;max-width:66ch}.aturan li{margin:8px 0}</style></head><body>
+<section id="awal"><div class="band top"><div class="in"><img class="logo" src="/logo.png" width="780" height="492" alt="Kacamata Cheaa Optical"><h1>Ujian lensa tahap 1</h1><p>Masuk dengan nomor WA yang sudah didaftarkan.</p></div></div>
 <div class="band"><form class="in" id="form" novalidate><label for="wa"><b>Nomor WA</b></label><input type="tel" id="wa" maxlength="20" autocomplete="tel" placeholder="08…"><p class="err" id="galat" role="alert"></p><p><button id="masuk">Masuk</button></p></form></div></section>
-<section id="intro" hidden><div class="band top"><div class="in"><h1 id="halo"></h1><p id="ringkas"></p><ul class="list" id="daftar"></ul></div></div>
-<div class="band"><div class="in"><p>Kerjakan sendiri tanpa bertanya atau mencari jawaban. Khusus bagian <b>Harga dan aturan toko</b>, kamu boleh membuka pricelist dan POS.</p><p>Waktu berjalan terus setelah kamu menekan Mulai. Kamu boleh kembali ke bagian sebelumnya selama waktu masih ada.</p><p class="mut">Nilai, jawaban, lama pengerjaan, dan berapa kali kamu keluar dari halaman ini dicatat. Keluar saat mengerjakan bagian harga tidak dihitung.</p><p class="err" id="galat2" role="alert"></p><button id="mulai">Mulai ujian</button></div></div></section>
-<section id="kerja" hidden><div class="bar"><div><span id="isi"></span><b id="jam" role="timer"></b></div></div><div class="band"><div class="in"><p class="mut" id="ke"></p><h2 id="bnama" tabindex="-1"></h2><p id="bcat"></p><div id="soal"></div><p class="err" id="sisa" role="alert"></p><div class="row"><button id="balik" class="alt">Sebelumnya</button><button id="lanjut"></button></div></div></div></section>
-<section id="gagal" hidden><div class="band"><div class="in"><h2>Jawaban belum terkirim</h2><p id="gpesan" role="status"></p><p>Jawabanmu masih tersimpan di HP ini. Jangan hapus data browser.</p><button id="ulang">Kirim ulang</button></div></div></section>
-<section id="akhir" hidden><div class="band top"><div class="in"><h1 id="ajudul"></h1><p class="skor" id="skor"></p><p id="apesan"></p><ul class="list" id="abagian"></ul></div></div><div class="band"><div class="in"><div id="bahas"></div></div></div></section>
+<section id="intro" hidden><div class="band top"><div class="in"><h1 id="halo"></h1><p id="ringkas"></p></div></div>
+<div class="band"><div class="in"><p>Setiap soal berisi ukuran dan kebutuhan seorang customer. Ketik lensa yang paling cocok dari <b>setiap merek</b>: nama lensa, index, dan coating atau upgrade kalau ada. Harga tidak perlu ditulis.</p>
+<ul class="aturan"><li>Kalau tidak ada yang pas tetapi ada yang mendekati, tulis yang paling mendekati.</li><li>Kalau merek itu tidak punya lensa untuk kebutuhan utamanya, atau ukurannya tidak masuk, ketik <b>Tidak ada</b>.</li><li>Kamu boleh membuka pricelist, POS, dan kalkulator. Kerjakan sendiri tanpa bertanya.</li><li>Kalau waktu satu soal habis, kamu tetap bisa menjawab. Lama sebenarnya dicatat.</li><li>Setelah menekan Soal berikutnya, kamu tidak bisa kembali.</li></ul>
+<p class="err" id="galat2" role="alert"></p><button id="mulai">Mulai ujian</button></div></div></section>
+<section id="kerja" hidden><div class="bar"><div><span id="ke"></span><b id="jam" role="timer"></b></div></div><div class="band"><div class="in"><p class="habis" id="habis" role="status" hidden>Waktu 5 menit sudah habis. Kamu tetap bisa menjawab, dan lama sebenarnya dicatat.</p><div class="kasus"><div class="uk" id="uk"></div><p id="teks"></p></div><p class="mut">Ukuran kanan dan kiri sama. Lensa apa yang cocok atau paling mendekati?</p><div id="isian"></div><p class="err" id="sisa" role="alert"></p><button id="lanjut"></button></div></div></section>
+<section id="akhir" hidden><div class="band top"><div class="in"><h1 id="ajudul"></h1><p id="apesan"></p></div></div></section>
 <script>{
-const $=i=>document.getElementById(i),K="ujian-lensa-1",esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-let S=null,U=null,wa="",tick=0,sibuk=false;
-const baca=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},simpan=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
-const show=a=>{for(const i of["awal","intro","kerja","gagal","akhir"])$(i).hidden=i!==a;scrollTo(0,0)};
-const minta=async d=>{if(!ALAMAT_SERVER)throw Error("Alamat server belum dipasang di index.html.");const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);let r;try{r=await(await fetch(ALAMAT_SERVER,{method:"POST",body:JSON.stringify({...d,wa}),signal:c.signal})).json()}catch{throw Error("Tidak bisa terhubung. Cek internet, lalu coba lagi.")}finally{clearTimeout(t)}if(!r.ok)throw Error(r.pesan||"Terjadi kesalahan. Coba lagi.");return r};
-const tombol=async(b,err,f)=>{const t=b.textContent;b.disabled=true;b.textContent="Memproses… mohon tunggu";$(err).textContent="";try{await f()}catch(e){$(err).textContent=e.message}finally{b.disabled=false;b.textContent=t}};
+const $=i=>document.getElementById(i),K="ujian-lensa-tahap1";let U=null,wa="",t0=0,tick=0;
+const baca=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},simpan=a=>{try{a?localStorage.setItem(K,JSON.stringify(a)):localStorage.removeItem(K)}catch{}};
+const show=a=>{for(const i of["awal","intro","kerja","akhir"])$(i).hidden=i!==a;scrollTo(0,0)};
+const minta=async d=>{if(!ALAMAT_SERVER)throw Error("Alamat server belum dipasang di index.html.");const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);let r;try{r=await(await fetch(ALAMAT_SERVER,{method:"POST",body:JSON.stringify({...d,wa}),signal:c.signal})).json()}catch{throw Error("Tidak bisa terhubung. Cek internet, lalu tekan lagi. Jawabanmu masih ada.")}finally{clearTimeout(t)}if(!r.ok)throw Error(r.pesan||"Terjadi kesalahan. Coba lagi.");return r};
+const tombol=async(b,err,f)=>{const t=b.textContent;b.disabled=true;b.textContent="Memproses… mohon tunggu";$(err).textContent="";let x;try{x=await f()}catch(e){$(err).textContent=e.message}b.disabled=false;b.textContent=t;if(x)x()};
 $("form").onsubmit=e=>{e.preventDefault();wa=$("wa").value.trim();if(wa.replace(/\D/g,"").length<9){$("galat").textContent="Tulis nomor WA yang lengkap.";return}
-tombol($("masuk"),"galat",async()=>{const r=await minta({aksi:"masuk"});if(r.hasil)return akhir(r);$("halo").textContent="Halo, "+r.nama;const n=r.bagian.reduce((a,b)=>a+b[1],0);$("ringkas").textContent=`${n} soal, ${r.menit} menit. Nilai minimal untuk lulus ${r.lulus}.`;$("daftar").innerHTML=r.bagian.map(([b,q])=>`<li><span>${esc(b)}</span><span>${q} soal</span></li>`).join("");$("mulai").textContent=r.berjalan?"Lanjutkan ujian":"Mulai ujian";show("intro")})};
-$("mulai").onclick=()=>tombol($("mulai"),"galat2",async()=>{const r=await minta({aksi:"mulai"});if(r.hasil)return akhir(r);U=r;const L=baca();S=L&&L.sesi===r.sesi&&L.wa===wa?L:{sesi:r.sesi,wa,a:{},i:0,p:0};S.habis=Date.now()+r.sisa*1000;simpan();clearInterval(tick);tick=setInterval(jam,500);buka();jam()});
-const semua=()=>U.bagian.flatMap(b=>b.q),isi=()=>{$("isi").textContent=`${semua().filter(q=>S.a[q.id]).length} dari ${semua().length} terjawab`};
-const jam=()=>{const r=Math.ceil((S.habis-Date.now())/1000);if(r<=0){$("jam").textContent="0:00";return kirim()}$("jam").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("jam").className=r<=300?"low":""};
-const buka=()=>{const b=U.bagian[S.i],akh=S.i===U.bagian.length-1;$("ke").textContent=`Bagian ${S.i+1} dari ${U.bagian.length}`;$("bnama").textContent=b.n;$("bcat").textContent=/^Harga/.test(b.n)?"Boleh membuka pricelist dan POS.":"";$("sisa").textContent="";$("balik").hidden=!S.i;$("lanjut").textContent=akh?"Kumpulkan jawaban":"Bagian berikutnya";
-$("soal").innerHTML=b.q.map((q,n)=>`<fieldset id="f_${esc(q.id)}"><legend>${n+1}. ${esc(q.t)}</legend><div class="op">${q.o.map(([k,t])=>`<label><input type="radio" name="${esc(q.id)}" value="${k}" ${S.a[q.id]===k?"checked":""}><span>${esc(t)}</span></label>`).join("")}</div></fieldset>`).join("");isi();show("kerja")};
-$("soal").onchange=e=>{S.a[e.target.name]=e.target.value;simpan();isi();$("sisa").textContent="";yakin=false};
-let yakin=false;
-$("balik").onclick=()=>{S.i--;simpan();buka()};
-$("lanjut").onclick=()=>{if(S.i<U.bagian.length-1){S.i++;simpan();return buka()}
-const k=U.bagian.map((b,i)=>[i,b.q.filter(q=>!S.a[q.id]).length]).filter(x=>x[1]);if(k.length&&!yakin){yakin=true;$("sisa").textContent="Masih kosong: "+k.map(([i,n])=>`${U.bagian[i].n} ${n} soal`).join(", ")+". Tekan Kumpulkan jawaban sekali lagi kalau tetap mau mengumpulkan.";return}kirim()};
-const kirim=async()=>{if(sibuk)return;sibuk=true;clearInterval(tick);const b=[$("lanjut"),$("ulang"),$("balik")],t=b.map(x=>x.textContent);b.forEach(x=>x.disabled=true);b[0].textContent=b[1].textContent="Memproses… mohon tunggu";document.querySelectorAll("#soal input").forEach(x=>x.disabled=true);
-try{const r=await minta({aksi:"kirim",sesi:S.sesi,jawaban:S.a,keluar:S.p});S=null;try{localStorage.removeItem(K)}catch{}akhir(r)}catch(e){$("gpesan").textContent=e.message;show("gagal")}finally{sibuk=false;b.forEach((x,i)=>{x.disabled=false;x.textContent=t[i]})}};
-$("ulang").onclick=kirim;
-const akhir=r=>{const h=r.hasil;clearInterval(tick);if(h.nilai==null){$("ajudul").textContent="Ujianmu sudah selesai";$("skor").textContent="";$("apesan").textContent="Hasilnya tidak ditemukan. Hubungi Michael.";$("abagian").hidden=true;return show("akhir")}
-$("ajudul").textContent=h.lulus?`Selamat, ${r.nama}, kamu lulus`:`${r.nama}, kamu belum lulus`;$("skor").textContent=h.nilai;$("apesan").textContent=`${h.benar} soal benar. Nilai minimal ${h.batas}.`;$("abagian").innerHTML=h.bagian.map(([b,x,n])=>`<li><span>${esc(b)}</span><span>${x} dari ${n}</span></li>`).join("");
-$("bahas").innerHTML=h.bahas?(h.bahas.length?`<h2>Soal yang perlu dipelajari lagi</h2>`+h.bahas.map(q=>`<div class="bh"><p><b>${esc(q.t)}</b></p><p>Jawabanmu: ${q.j?esc(q.j):"kosong"}</p><p>Jawaban benar: <b>${esc(q.k)}</b></p><p class="mut">${esc(q.x)}</p></div>`).join(""):"<p>Semua jawabanmu benar.</p>"):"<p>Nilaimu sudah tersimpan. Pembahasan bisa dilihat di halaman ini setelah dibuka oleh Michael. Masuk lagi dengan nomor WA yang sama.</p>";show("akhir")};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&S&&!$("kerja").hidden&&!/^Harga/.test(U.bagian[S.i].n)){S.p++;simpan()}});
+tombol($("masuk"),"galat",async()=>{const r=await minta({aksi:"masuk"});return()=>{if(r.tamat)return tamat(r);$("halo").textContent="Halo, "+r.nama;$("ringkas").textContent=`${r.jumlah} soal, ${r.menit} menit per soal.`;$("mulai").textContent=r.berjalan?"Lanjutkan ujian":"Mulai ujian";show("intro")}})};
+$("mulai").onclick=()=>tombol($("mulai"),"galat2",async()=>{const r=await minta({aksi:"mulai"});return()=>buka(r)});
+const detik=()=>Math.floor((Date.now()-t0)/1000),mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const jam=()=>{const r=Math.round(U.menit*60)-detik(),l=r<0;$("jam").textContent=l?"Lewat "+mmss(-r):mmss(r);$("jam").className=r<=60?"low":"";$("habis").hidden=r>0};
+const buka=r=>{if(r.tamat)return tamat(r);U=r;t0=Date.now()-r.sudah*1000;const id=r.sesi+r.soal.id,L=baca(),a=L&&L.id===id?L.a:[];
+$("ke").textContent=`Soal ${r.no} dari ${r.jumlah}`;$("uk").textContent=r.soal.u;$("teks").textContent=r.soal.t;$("habis").textContent=`Waktu ${r.menit} menit sudah habis. Kamu tetap bisa menjawab, dan lama sebenarnya dicatat.`;$("sisa").textContent="";$("lanjut").textContent=r.no<r.jumlah?"Soal berikutnya":"Selesai dan kumpulkan";
+$("isian").replaceChildren(...r.merek.map((m,i)=>{const d=document.createElement("div"),l=document.createElement("label"),b=document.createElement("b"),t=document.createElement("textarea");d.className="f";b.textContent=m;t.rows=1;t.maxLength=300;t.autocomplete="off";t.spellcheck=false;t.value=a[i]||"";l.append(b,t);d.append(l);return d}));
+clearInterval(tick);tick=setInterval(jam,500);jam();show("kerja")};
+const kotak=()=>[...$("isian").querySelectorAll("textarea")],nilai=()=>kotak().map(t=>t.value.trim());
+$("isian").oninput=()=>{simpan({id:U.sesi+U.soal.id,a:kotak().map(t=>t.value)});$("sisa").textContent=""};
+$("lanjut").onclick=()=>{const a=nilai(),k=a.findIndex(x=>!x);if(k>=0){$("sisa").textContent="Masih kosong: "+U.merek.filter((m,i)=>!a[i]).join(", ")+". Ketik Tidak ada kalau mereknya tidak punya, atau Tidak tahu.";kotak()[k].focus();return}
+const s=detik();kotak().forEach(t=>t.disabled=true);tombol($("lanjut"),"sisa",async()=>{try{const r=await minta({aksi:"jawab",sesi:U.sesi,id:U.soal.id,jawaban:a,detik:s});return()=>{simpan(null);buka(r)}}finally{kotak().forEach(t=>t.disabled=false)}})};
+const tamat=r=>{clearInterval(tick);simpan(null);$("ajudul").textContent=`Terima kasih, ${r.nama}`;$("apesan").textContent=`Semua jawabanmu sudah terkirim.${r.total?` Total waktu ${r.total}, ${r.lewat?r.lewat+" soal lewat waktu":"semua soal tepat waktu"}.`:""} Nilai akan disampaikan oleh Michael.`;show("akhir")};
 }</script></body></html>
